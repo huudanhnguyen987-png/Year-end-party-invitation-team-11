@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời tất niên nhóm 2026</title>
+<meta name="claude:search" content="Thiệp mời điện tử cho tiệc tất niên cuối năm của nhóm. Người xem chạm vào con dấu hoa mai để mở cánh cổng, đọc lời mời, xem đồng hồ đếm ngược đến giờ khai tiệc, bấm nút chỉ đường đến quán và lật sang trang thực đơn. Tông đỏ sơn mài và vàng kim, có cánh mai rơi. Còn gọi là thiệp online, thiệp mời year end party.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Charm:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Bố cục: một tấm thiệp giấy dó đặt giữa nền đỏ sơn mài, mở ra sau hai cánh cổng */
+  --lacquer:#7a0f14; --lacquer-deep:#4a070b; --gold:#e3bd62; --gold-soft:#f7e6b5;
+  --paper:#fbf2dd; --ink:#3d1a12; --ink-soft:#7a5a44;
+  --display:"Charm","Brush Script MT",cursive;
+  --body:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 0,#9a1a1f 0,var(--lacquer) 45%,var(--lacquer-deep) 100%) fixed;
+  color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,p{margin:0}
+h1,h2{text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.cover{display:none}
+.js .cover{display:grid;position:fixed;inset:0;z-index:10;place-items:center;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.1s cubic-bezier(.7,0,.3,1);
+  background:linear-gradient(180deg,#8c1419,var(--lacquer-deep));border:0 solid var(--gold)}
+.door.left{left:0;border-right-width:2px}
+.door.right{right:0;border-left-width:2px}
+.cover.open .door.left{transform:translateX(-101%)}
+.cover.open .door.right{transform:translateX(101%)}
+.cover-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;
+  padding:24px;text-align:center;color:var(--gold-soft);transition:opacity .4s}
+.cover.open .cover-body{opacity:0}
+.cover-to{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.cover-name{font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,46px);line-height:1.2}
+.seal{width:132px;height:132px;margin-top:10px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#fff3c9,var(--gold) 55%,#b98a2e);
+  box-shadow:0 0 0 6px rgba(227,189,98,.25),0 10px 30px rgba(0,0,0,.45);animation:pulse 2s ease-in-out infinite}
+.seal svg{width:78px;height:78px;display:block;margin:auto}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.cover-hint{font-size:15px}
+</style>
+<div class="cover" id="cover">
+  <div class="door left"></div>
+  <div class="door right"></div>
+  <div class="cover-body">
+    <p class="cover-to">Thân gửi</p>
+    <p class="cover-name">Anh Em Team 11 (Dog)</p>
+    <button class="seal" id="seal" type="button" aria-label="Mở thiệp">
+      <svg viewBox="-50 -50 100 100" aria-hidden="true">
+        <g fill="#8c1419">
+          <ellipse rx="13" ry="21" cy="-24"/>
+          <ellipse rx="13" ry="21" cy="-24" transform="rotate(72)"/>
+          <ellipse rx="13" ry="21" cy="-24" transform="rotate(144)"/>
+          <ellipse rx="13" ry="21" cy="-24" transform="rotate(216)"/>
+          <ellipse rx="13" ry="21" cy="-24" transform="rotate(288)"/>
+        </g>
+        <circle r="8" fill="#f7e6b5"/>
+      </svg>
+    </button>
+    <p class="cover-hint">Chạm vào hoa mai để mở thiệp</p>
+  </div>
+</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<style>
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:24px;padding:28px 16px 40px}
+.card{width:100%;max-width:440px;display:flex;flex-direction:column;gap:26px;text-align:center;
+  background:var(--paper);border-radius:6px;padding:36px 24px 32px;
+  box-shadow:0 0 0 1px var(--gold),0 0 0 7px var(--paper),0 0 0 8px var(--gold),0 24px 50px rgba(0,0,0,.45)}
+.card[hidden]{display:none}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--lacquer)}
+.title{font-family:var(--display);font-weight:700;color:var(--lacquer);font-size:clamp(52px,16vw,72px);line-height:1.05}
+.year{font-size:15px;font-weight:500;letter-spacing:.3em;color:var(--ink-soft)}
+.rule{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--gold)}
+.lead{max-width:34ch;margin:0 auto;color:var(--ink)}
+</style>
+<main>
+<article class="card" id="invite">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow">Trân trọng kính mời</p>
+    <h1 class="title">Tất Niên</h1>
+    <p class="year">TEAM 11 (DOG) · 2026</p>
+  </header>
+  <div class="rule" aria-hidden="true">✦</div>
+  <p class="lead">Năm Bính Ngọ sắp khép lại. Mời cả nhóm cùng ngồi lại, nâng ly ôn chuyện một năm làm việc và đón năm Đinh Mùi thật nhiều niềm vui.</p>
+
+  <style>
+  .when{display:flex;flex-direction:column;gap:4px}
+  .when-day{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .when-date{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.1;color:var(--lacquer)}
+  .when-time{font-weight:600}
+  .where{display:flex;flex-direction:column;gap:2px}
+  .where-label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .where-name{font-size:20px;font-weight:600}
+  .where-addr{color:var(--ink-soft)}
+  </style>
+  <section class="when" aria-label="Thời gian">
+    <p class="when-day">Thứ Bảy</p>
+    <p class="when-date">09 · 01 · 2027</p>
+    <p class="when-time">Khai tiệc lúc <span id="timeText">10h00 sáng</span></p>
+  </section>
+  <section class="where" aria-label="Địa điểm">
+    <p class="where-label">Tại</p>
+    <p class="where-name">Quán 88 Tiền Cảng</p>
+    <p class="where-addr">Rạch Dừa · Hồ Chí Minh</p>
+  </section>
+
+  <style>
+  .count{display:flex;flex-direction:column;gap:12px;padding:18px 12px;border-radius:6px;
+    background:var(--lacquer);color:var(--gold-soft)}
+  .count h2{font-size:15px;font-weight:500}
+  .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .unit{display:flex;flex-direction:column;gap:2px;padding:10px 0;border:1px solid rgba(227,189,98,.5);border-radius:4px}
+  .unit b{font-size:28px;font-weight:600;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+  .unit span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .map{display:inline-block;align-self:center;padding:13px 26px;border-radius:999px;text-decoration:none;
+    font-weight:600;color:var(--lacquer-deep);background:linear-gradient(180deg,#f3d98c,var(--gold));
+    box-shadow:0 4px 0 #a97c25}
+  .map:active{transform:translateY(2px);box-shadow:0 2px 0 #a97c25}
+  .closing{font-family:var(--display);font-size:26px;line-height:1.3;color:var(--lacquer)}
+  </style>
+  <section class="count" aria-live="off">
+    <h2 id="countTitle">Còn bao lâu nữa đến tiệc tất niên</h2>
+    <div class="count-grid" id="countGrid">
+      <div class="unit"><b id="cdDays">–</b><span>Ngày</span></div>
+      <div class="unit"><b id="cdHours">–</b><span>Giờ</span></div>
+      <div class="unit"><b id="cdMinutes">–</b><span>Phút</span></div>
+      <div class="unit"><b id="cdSeconds">–</b><span>Giây</span></div>
+    </div>
+  </section>
+
+  <a class="map" id="mapLink" target="_blank" rel="noopener"
+     href="https://maps.app.goo.gl/9oi69h6Yu8hEqL6w5">Chỉ đường đến quán</a>
+
+  <button class="ghost" id="openMenu" type="button">Xem thực đơn</button>
+
+  <div class="rule" aria-hidden="true">✦</div>
+  <p class="closing">Rất mong đủ mặt cả nhóm!</p>
+</article>
+
+<style>
+.ghost{align-self:center;padding:11px 24px;border-radius:999px;cursor:pointer;font:600 16px var(--body);
+  color:var(--lacquer);background:transparent;border:1.5px solid var(--lacquer)}
+.ghost:hover{background:var(--lacquer);color:var(--gold-soft)}
+.menu-title{font-family:var(--display);font-weight:700;color:var(--lacquer);font-size:clamp(44px,13vw,58px);line-height:1.1}
+.sample{align-self:center;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  color:var(--lacquer);background:#f3dfa9}
+.dishes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;text-align:left}
+.dishes li{display:flex;gap:14px;align-items:baseline;padding:14px 4px;border-bottom:1px dashed var(--gold)}
+.dishes li:first-child{border-top:1px dashed var(--gold)}
+.dish-no{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--lacquer);min-width:1.2em}
+.dish-name{font-weight:600}
+.dish-note{display:block;font-size:14px;font-weight:400;color:var(--ink-soft)}
+</style>
+<article class="card" id="menu">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <p class="eyebrow">Tất niên Team 11 (Dog)</p>
+    <h2 class="menu-title">Thực Đơn</h2>
+  </header>
+  <ol class="dishes">
+    <li><span class="dish-no">1</span><span class="dish-name">Cơm chiên trân châu</span></li>
+    <li><span class="dish-no">2</span><span class="dish-name">Bê né</span></li>
+    <li><span class="dish-no">3</span><span class="dish-name">Cá chép sốt chua ngọt</span></li>
+    <li><span class="dish-no">4</span><span class="dish-name">Gà bó xôi</span></li>
+    <li><span class="dish-no">5</span><span class="dish-name">Mực xào hành cần</span></li>
+    <li><span class="dish-no">6</span><span class="dish-name">Tôm hấp nước dừa</span></li>
+    <li><span class="dish-no">7</span><span class="dish-name">Lẩu cua đồng</span></li>
+    <li><span class="dish-no">8</span><span class="dish-name">Tráng miệng</span></li>
+  </ol>
+  <button class="ghost" id="closeMenu" type="button">Quay lại thiệp</button>
+</article>
+</main>
+
+<script>
+const PARTY_TIME = new Date("2027-01-09T10:00:00+07:00");
+const PETAL_COUNT = 24;
+
+document.documentElement.classList.add("js");
+
+function setupCover() {
+  /* Mở hai cánh cổng khi chạm con dấu, sau đó gỡ lớp phủ để đọc thiệp. */
+  const cover = document.getElementById("cover");
+  document.getElementById("seal").addEventListener("click", () => {
+    cover.classList.add("open");
+    setTimeout(() => { cover.style.display = "none"; }, 1200);
+  });
+}
+
+function renderCountdown() {
+  /* Cập nhật 4 ô ngày/giờ/phút/giây; hết giờ thì đổi tiêu đề và trả về false. */
+  const left = PARTY_TIME - Date.now();
+  if (left <= 0) {
+    document.getElementById("countTitle").textContent = "Tiệc tất niên đã bắt đầu. Hẹn gặp cả nhóm!";
+    document.getElementById("countGrid").hidden = true;
+    return false;
+  }
+  const seconds = Math.floor(left / 1000);
+  const parts = {
+    cdDays: Math.floor(seconds / 86400),
+    cdHours: Math.floor(seconds / 3600) % 24,
+    cdMinutes: Math.floor(seconds / 60) % 60,
+    cdSeconds: seconds % 60,
+  };
+  for (const id in parts) document.getElementById(id).textContent = parts[id];
+  return true;
+}
+
+function startCountdown() {
+  /* Chạy đếm ngược mỗi giây cho đến giờ khai tiệc. */
+  if (!renderCountdown()) return;
+  const timer = setInterval(() => { if (!renderCountdown()) clearInterval(timer); }, 1000);
+}
+
+function startPetals() {
+  /* Vẽ cánh mai vàng rơi trên canvas; bỏ qua nếu người xem tắt hiệu ứng động. */
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.getElementById("petals");
+  const ctx = canvas.getContext("2d");
+  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  const newPetal = (y) => ({
+    x: Math.random() * innerWidth, y,
+    size: 5 + Math.random() * 6, speed: 0.5 + Math.random() * 1.1,
+    drift: Math.random() * Math.PI * 2, spin: Math.random() * Math.PI,
+  });
+  resize();
+  addEventListener("resize", resize);
+  const petals = Array.from({ length: PETAL_COUNT }, () => newPetal(Math.random() * innerHeight));
+
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach((p, i) => {
+      p.y += p.speed;
+      p.drift += 0.015;
+      p.spin += 0.02;
+      if (p.y > canvas.height + 12) petals[i] = newPetal(-12);
+      ctx.save();
+      ctx.translate(p.x + Math.sin(p.drift) * 18, p.y);
+      ctx.rotate(p.spin);
+      ctx.fillStyle = "rgba(244, 205, 92, 0.85)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+function showPage(pageId) {
+  /* Lật giữa trang thiệp ("invite") và trang thực đơn ("menu"), rồi cuộn lên đầu. */
+  for (const id of ["invite", "menu"]) document.getElementById(id).hidden = id !== pageId;
+  scrollTo(0, 0);
+}
+
+function setupMenu() {
+  /* Ẩn thực đơn lúc đầu và gắn hai nút lật trang. */
+  showPage("invite");
+  document.getElementById("openMenu").addEventListener("click", () => showPage("menu"));
+  document.getElementById("closeMenu").addEventListener("click", () => showPage("invite"));
+}
+
+setupCover();
+setupMenu();
+startCountdown();
+startPetals();
+</script>
+</body>
+</html>
